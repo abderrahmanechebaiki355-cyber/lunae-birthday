@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Moonlight Birthday</title>
+  
+  <!-- Google Fonts for English and Arabic Calligraphy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cairo:wght@200;300;400;600;700&family=Inter:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Alex+Brush&display=swap" rel="stylesheet">
+  
+  <!-- CSS Style link -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- 3D Canvas Container -->
+  <canvas id="space-canvas"></canvas>
+
+  <!-- Ambient Glow overlays -->
+  <div class="radial-glow pink"></div>
+  <div class="radial-glow blue"></div>
+
+  <!-- Main UI Wrapper -->
+  <div class="ui-wrapper">
+    
+    <!-- Top Header Bar -->
+    <header class="header-bar">
+      <div class="birthday-date" id="nav-logo">1 July 🌙✨</div>
+      <button class="audio-toggle" id="audio-btn" aria-label="Toggle Sound">
+        <span class="audio-icon-wave">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+        <span class="audio-text" id="audio-status-txt">كتم الصوت</span>
+      </button>
+    </header>
+
+    <!-- Content Screens -->
+    <main class="screens-container">
+      
+      <!-- Screen 1: Welcome/Intro -->
+      <section class="screen active" id="screen-intro">
+        <div class="intro-content">
+          <h1 class="latin-title">July 1<sup>st</sup></h1>
+          <p class="intro-subtitle">رحلة مكتوبة بين النجوم لأجل قمري</p>
+          <button class="premium-btn" id="enter-btn">
+            <span>ادخل إلى الحلم</span>
+            <div class="btn-glow"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Screen 2: Poetry Carousel -->
+      <section class="screen" id="screen-poetry">
+        <div class="carousel-wrapper">
+          <div class="poetry-card-container">
+            <!-- Glass Cards (Verses) -->
+            <div class="verse-card active" data-index="0">
+              <div class="verse-content">
+                <p class="arabic-verse">"وفي عينيكِ وطنٌ لا أملّ العودة إليه."</p>
+                <span class="verse-decor">✦</span>
+              </div>
+            </div>
+            
+            <div class="verse-card" data-index="1">
+              <div class="verse-content">
+                <p class="arabic-verse">"أحبكِ كما يحب القمر ليلته الأولى."</p>
+                <span class="verse-decor">✦</span>
+              </div>
+            </div>
+            
+            <div class="verse-card" data-index="2">
+              <div class="verse-content">
+                <p class="arabic-verse">"وجودكِ في حياتي أجمل صدفة كتبها القدر."</p>
+                <span class="verse-decor">✦</span>
+              </div>
+            </div>
+            
+            <div class="verse-card" data-index="3">
+              <div class="verse-content">
+                <p class="arabic-verse">"كل عام وأنتِ قمري الذي يضيء أيامي."</p>
+                <span class="verse-decor">✦</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Controls -->
+          <div class="carousel-controls">
+            <button class="nav-arrow prev" id="prev-btn" aria-label="Previous">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            
+            <!-- Phase Dots (Interactive Moon Phase Indicators) -->
+            <div class="phase-dots">
+              <button class="phase-dot active" data-index="0" title="هلال"></button>
+              <button class="phase-dot" data-index="1" title="تربيع"></button>
+              <button class="phase-dot" data-index="2" title="أحدب"></button>
+              <button class="phase-dot" data-index="3" title="بدر"></button>
+            </div>
+
+            <button class="nav-arrow next" id="next-btn" aria-label="Next">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <button class="next-section-btn" id="to-letter-btn">
+            <span>الرسالة الأخيرة</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+              <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Screen 3: The Love Letter -->
+      <section class="screen" id="screen-letter">
+        <div class="letter-wrapper">
+          <!-- Envelope representation -->
+          <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+              <div class="wax-seal" id="wax-seal">
+                <span class="seal-heart">❤</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- The Letter Card (opens up) -->
+          <div class="letter-card" id="letter-card">
+            <div class="letter-inner">
+              <button class="close-letter-btn" id="close-letter-btn" aria-label="Close">✕</button>
+              <div class="letter-header">إلى قمري 🌙</div>
+              <div class="letter-body">
+                <p>إلى أجمل هدية منحها لي القدر،</p>
+                <p>في الأول من يوليو وُلد شخص غيّر معنى الأيام بالنسبة لي. وجودكِ جعل الحياة أكثر دفئًا، وأكثر جمالًا، وأكثر استحقاقًا لأن تُعاش.</p>
+                <p>أتمنى أن يكون عامك الجديد مليئًا بالفرح والنجاحات والأحلام التي تتحقق.</p>
+                <p>وسواء كانت المسافات قريبة أو بعيدة، ستبقين دائمًا في مكانكِ المميز داخل قلبي.</p>
+                <p class="emphasis">عيد ميلاد سعيد يا قمري. ❤️🌙</p>
+                <p class="ending">أحبكِ أكثر مما تستطيع الكلمات وصفه.</p>
+              </div>
+              <div class="letter-footer">
+                <button class="restart-btn" id="restart-btn">أعد تشغيل الرحلة ✨</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Moon Label / Sub-info -->
+    <footer class="footer-bar">
+      <div class="moon-phase-indicator" id="phase-lbl">هلال متزايد</div>
+      <div class="tip-drag">اسحب القمر لاستكشافه</div>
+    </footer>
+
+  </div>
+
+  <!-- Main JavaScript App code -->
+  <script src="app.js"></script>
+</body>
+</html>
